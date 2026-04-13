@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Облачная практика</title>
+  <style>
+    body { font-family: sans-serif; display: flex;
+      justify-content: center; padding: 50px;
+      background-color: #f4f4f9; }
+    .form-container { background: white; padding: 20px;
+      border-radius: 10px; width: 300px; }
+    input { width: 100%; padding: 10px; margin-bottom: 15px;
+      border: 3px solid #ccc; border-radius: 5px;
+      box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #4040a4;
+      border: none; color: white; font-weight: bold;
+      cursor: pointer; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Отправить заявку</h2>
+    <p>Работу выполнила студентка: <strong>Наталья</strong></p>
+    <p>Тип облака: <strong>PaaS + BaaS</strong></p>
+    <form id="feedbackForm">
+      <input type="text" id="userName"
+        placeholder="Ваше имя" required>
+      <input type="email" id="userEmail"
+        placeholder="Ваш Email" required>
+      <button type="submit">Отправить в облако</button>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from
+      "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC3gXv8c3ronHexIc1GQQ2gVDhFda448ds",
+      authDomain: "fire-414f6.firebaseapp.com",
+      projectId: "fire-414f6",
+      storageBucket: "fire-414f6.firebasestorage.app",
+      messagingSenderId: "624985942920",
+      appId: "1:624985942920:web:b0ec4015e79b057b2b283d",
+      measurementId: "G-8VJY27FCRL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    document.getElementById("feedbackForm")
+      .addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("userName").value;
+        const email = document.getElementById("userEmail").value;
+        try {
+          await addDoc(collection(db, "requests"), {
+            name: name,
+            email: email,
+            timestamp: new Date()
+          });
+          alert("Готово! Данные сохранены в Firebase.");
+          document.getElementById("feedbackForm").reset();
+        } catch (error) {
+          alert("Ошибка при отправке.");
+        }
+    });
+  </script>
+</body>
+</html>
